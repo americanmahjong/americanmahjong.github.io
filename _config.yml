@@ -1,0 +1,20 @@
+# Site settings. Change these in one place and the whole site follows.
+title: American Mahjong
+url: "https://americanmahjong.github.io"
+baseurl: ""
+lang: en-US
+timezone: America/New_York
+# Write your contact email between the quotes to show it on the contact page.
+email: ""
+permalink: /:title
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: apos,apos,quot,quot
+exclude: [README.md, LICENSES.txt, _tests, _templates]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: pages }
+    values: { layout: page }
+future: true   # show an article as soon as you upload it, whatever your time zone

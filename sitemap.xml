@@ -1,0 +1,7 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% assign all = site.pages | concat: site.posts %}{% for p in all %}{% if p.title and p.noindex != true %}<url><loc>{{ p.url | absolute_url }}</loc><lastmod>{{ p.updated | default: p.date | default: p.published_on | default: site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{% endif %}{% endfor %}</urlset>
