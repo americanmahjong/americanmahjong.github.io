@@ -28,7 +28,7 @@
 {% include schema.html %}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<button class="skip" type="button" data-to="main">Skip to content</button>
 <header class="band"><div class="wrap top"><a class="logo" href="/"><img src="/assets/tiles/f5.svg" alt="" width="27" height="36">American Mahjong</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><ul>
 {%- for i in site.data.menu.top %}<li><a href="{{ i.url }}"{% if i.url == page.url %} aria-current="page"{% endif %}>{{ i.name }}</a></li>{% endfor -%}
 </ul></nav></div></header>
@@ -36,6 +36,10 @@
 <footer class="band"><div class="wrap"><div><a class="logo" href="/">American Mahjong</a><p>A free online table and plain-English guides. Independent, and not connected with the National Mah Jongg League.</p><p>© {{ site.time | date: "%Y" }} American Mahjong</p></div>
 {%- for c in site.data.menu.footer %}<div><b>{{ c.name }}</b><ul>{% for i in c.links %}<li><a href="{{ i.url }}">{{ i.name }}</a></li>{% endfor %}</ul></div>{% endfor -%}
 </div></footer>
-<script>(()=>{const b=document.querySelector('.menu'),n=document.getElementById('nav');b.onclick=()=>b.setAttribute('aria-expanded',n.classList.toggle('open'))})()</script>
+<script>(()=>{const b=document.querySelector('.menu'),n=document.getElementById('nav');b.onclick=()=>b.setAttribute('aria-expanded',n.classList.toggle('open'));
+// Jump to a section without adding a # to the address
+document.addEventListener('click',e=>{const k=e.target.closest('[data-to]');if(!k)return;const t=document.getElementById(k.dataset.to);if(!t)return;t.tabIndex=-1;t.focus({preventScroll:true});t.scrollIntoView()});
+// Clean an old address that still has a # in it
+if(location.hash&&location.hash!=='#test')history.replaceState(null,'',location.pathname+location.search)})()</script>
 </body>
 </html>
