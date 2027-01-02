@@ -1,0 +1,33 @@
+top:
+  - { name: Play, url: / }
+  - { name: Daily deal, url: /daily-american-mahjong }
+  - { name: Charleston practice, url: /charleston-practice }
+  - { name: How to play, url: /american-mahjong-guide }
+  - { name: Rules, url: /american-mahjong-rules }
+  - { name: Card, url: /american-mahjong-card }
+  - { name: Blog, url: /blog }
+footer:
+  - name: Play
+    links:
+      - { name: American mahjong, url: / }
+      - { name: Daily deal, url: /daily-american-mahjong }
+      - { name: Charleston practice, url: /charleston-practice }
+      - { name: Printable rules, url: /american-mahjong-rules-pdf }
+  - name: Learn
+    links:
+      - { name: How to play, url: /american-mahjong-guide }
+      - { name: Rules, url: /american-mahjong-rules }
+      - { name: The Charleston, url: /charleston-mahjong }
+      - { name: Reading the card, url: /american-mahjong-card }
+      - { name: Tiles, url: /american-mahjong-tiles }
+      - { name: Strategy, url: /american-mahjong-strategy }
+      - { name: Scoring, url: /american-mahjong-scoring }
+  - name: Site
+    links:
+      - { name: About, url: /about }
+      - { name: Contact, url: /contact }
+      - { name: Accessibility, url: /accessibility }
+      - { name: Privacy, url: /privacy-policy }
+      - { name: Cookies, url: /cookies }
+      - { name: Terms, url: /terms }
+      - { name: Disclaimer, url: /disclaimer }

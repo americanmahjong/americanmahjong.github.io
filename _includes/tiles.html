@@ -1,0 +1,1 @@
+{%- assign list = include.set | split: ' ' -%}<div class="tiles">{% for t in list %}{% assign n = site.data.tiles[t] %}<img src="/assets/tiles/{{ t }}.svg" alt="{{ n }}" title="{{ n }}" width="54" height="73" loading="lazy">{% endfor %}</div>

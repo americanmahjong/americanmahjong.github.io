@@ -1,0 +1,8 @@
+---
+title: American Mahjong Blog
+seo_title: "American Mahjong Blog: Tips, Hands and Buying Advice"
+description: "Short, practical articles on American mahjong: joker rules, easy hands, choosing a set, smaller tables and how it differs from Chinese mahjong."
+permalink: /blog
+published_on: 2027-01-02
+---
+<ul class="posts">{% for p in site.posts %}<li>{% include tiles.html set=p.tiles %}<div><h2><a href="{{ p.url }}">{{ p.title }}</a></h2><p>{{ p.description }}</p></div></li>{% endfor %}</ul>

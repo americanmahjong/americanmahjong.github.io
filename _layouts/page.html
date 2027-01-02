@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{%- assign parts = content | split: '<h2 id="' -%}
+<div class="band phead{% if page.game %} tight{% endif %}"><div class="wrap"><p class="crumb"><a href="/">Home</a>{% if page.layout == 'post' %} / <a href="/blog">Blog</a>{% endif %}</p><h1>{{ page.title }}</h1>{% if page.date %}<p class="date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>{% endif %}</div></div>
+{% if page.game %}<div class="band"><div class="wrap gamewrap">{% include game.html mode=page.game %}</div></div>{% endif %}
+<main id="main" class="wrap body"><article class="txt">{{ content | replace: '<table>', '<div class="tw" tabindex="0" role="region" aria-label="Table"><table>' | replace: '</table>', '</table></div>' }}
+{% if page.faq %}<h2 id="questions">Common questions</h2>{% include faq.html %}{% endif %}
+{% if page.related %}<aside class="next"><h2>Keep reading</h2><ul>{% assign all = site.pages | concat: site.posts %}{% for r in page.related %}{% assign m = all | where: "url", r | first %}{% if m %}<li><a href="{{ r }}">{{ m.title }}</a></li>{% endif %}{% endfor %}</ul></aside>{% endif %}</article>
+{% if parts.size > 3 %}<nav class="toc" aria-label="On this page"><b>On this page</b><ul>{% for p in parts offset:1 %}{% assign id = p | split: '"' | first %}{% assign n = p | split: '>' | slice: 1, 1 | join: '' | split: '</h2' | first | split: '<' | first %}<li><a href="#{{ id }}">{{ n }}</a></li>{% endfor %}{% if page.faq %}<li><a href="#questions">Common questions</a></li>{% endif %}</ul></nav>{% endif %}</main>
